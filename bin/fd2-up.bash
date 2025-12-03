@@ -98,6 +98,13 @@ if [ ! -d "$FD2_PATH/.fd2" ]; then
   echo "  The $FD2_PATH/.fd2 configuration directory created."
 fi
 
+# Generate SSL certificates if they don't exist
+if [ ! -f "$FD2_PATH/docker/nginx/certs/farmos.crt" ]; then
+  echo "Generating SSL certificates for HTTPS..."
+  source "$SCRIPT_DIR/generate-certs.bash"
+  echo "  SSL certificates generated."
+fi
+
 if [[ "$PROFILE" == "gitpod" ]]; then
   echo "Running fd2-up.gitpod.bash..."
   source "$SCRIPT_DIR/fd2-up.gitpod.bash"
